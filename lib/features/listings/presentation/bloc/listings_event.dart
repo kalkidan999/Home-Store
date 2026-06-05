@@ -1,4 +1,3 @@
-// lib/features/listings/presentation/bloc/listings_event.dart
 part of 'listings_bloc.dart';
 
 abstract class ListingsEvent extends Equatable {

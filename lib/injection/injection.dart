@@ -1,4 +1,3 @@
-// lib/injection/injection.dart
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -36,7 +35,7 @@ Future<void> setupDI() async {
   );
 
   sl.registerLazySingleton<ListingRemoteDatasource>(
-    () => ListingRemoteDatasourceImpl(dio: sl()),
+    () => ListingRemoteDatasourceImpl(apiClient: sl()),
   );
 
   // Repository

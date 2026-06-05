@@ -1,8 +1,10 @@
-// lib/features/listings/data/models/listing_model.g.dart
 // GENERATED CODE - DO NOT MODIFY BY HAND
-// Run: dart run build_runner build --delete-conflicting-outputs
 
 part of 'listing_model.dart';
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
 
 ListingModel _$ListingModelFromJson(Map<String, dynamic> json) => ListingModel(
       id: json['id'] as String,

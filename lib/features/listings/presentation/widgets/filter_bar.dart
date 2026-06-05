@@ -1,4 +1,3 @@
-// lib/features/listings/presentation/widgets/filter_bar.dart
 import 'package:flutter/material.dart';
 import '../../domain/entities/listing.dart';
 import '../../domain/entities/listing_filter.dart';

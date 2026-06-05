@@ -1,4 +1,3 @@
-// lib/features/listings/presentation/bloc/listings_state.dart
 part of 'listings_bloc.dart';
 
 abstract class ListingsState extends Equatable {

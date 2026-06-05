@@ -1,4 +1,3 @@
-// lib/features/listings/domain/entities/listing.dart
 import 'package:equatable/equatable.dart';
 
 enum ListingType { rent, sale }

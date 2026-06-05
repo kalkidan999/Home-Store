@@ -1,4 +1,3 @@
-// lib/features/listings/presentation/bloc/listings_bloc.dart
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import '../../domain/entities/listing.dart';
@@ -49,8 +48,7 @@ class ListingsBloc extends Bloc<ListingsEvent, ListingsState> {
         ? (state as ListingsLoaded).activeFilter
         : const ListingFilter();
 
-    final result =
-        await getListings(GetListingsParams(filter: currentFilter));
+    final result = await getListings(GetListingsParams(filter: currentFilter));
 
     result.fold(
       (failure) => emit(ListingsError(failure.message)),
@@ -67,8 +65,7 @@ class ListingsBloc extends Bloc<ListingsEvent, ListingsState> {
   ) async {
     emit(ListingsLoading());
 
-    final result =
-        await getListings(GetListingsParams(filter: event.filter));
+    final result = await getListings(GetListingsParams(filter: event.filter));
 
     result.fold(
       (failure) => emit(ListingsError(failure.message)),

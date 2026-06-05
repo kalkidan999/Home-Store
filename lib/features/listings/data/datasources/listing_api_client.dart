@@ -1,6 +1,5 @@
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
-import '../models/listing_model.dart';
 import '../models/listing_response_model.dart';
 
 part 'listing_api_client.g.dart';

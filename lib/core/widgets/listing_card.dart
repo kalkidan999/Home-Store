@@ -1,4 +1,3 @@
-// lib/core/widgets/listing_card.dart
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -129,7 +128,9 @@ class ListingCard extends StatelessWidget {
                 ),
                 child: Icon(
                   listing.isFavorite ? Icons.favorite : Icons.favorite_border,
-                  color: listing.isFavorite ? AppColors.accent : AppColors.textSecondary,
+                  color: listing.isFavorite
+                      ? AppColors.accent
+                      : AppColors.textSecondary,
                   size: 20,
                 ),
               ),
@@ -222,8 +223,7 @@ class ListingCard extends StatelessWidget {
         const SizedBox(width: 12),
         _featureChip(Icons.bathtub_outlined, '${listing.bathrooms} bath'),
         const SizedBox(width: 12),
-        _featureChip(
-            Icons.straighten_outlined,
+        _featureChip(Icons.straighten_outlined,
             '${listing.squareFeet.toStringAsFixed(0)} sqft'),
       ],
     );

@@ -1,4 +1,3 @@
-// lib/features/listings/data/datasources/listing_local_datasource.dart
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../../core/constants/app_constants.dart';
@@ -20,7 +19,9 @@ class ListingLocalDatasourceImpl implements ListingLocalDatasource {
   @override
   Future<List<ListingModel>> getCachedListings() async {
     final jsonString = prefs.getString(AppConstants.cachedListingsKey);
-    if (jsonString == null) throw const CacheException(message: 'No cached listings');
+    if (jsonString == null) {
+      throw const CacheException(message: 'No cached listings');
+    }
 
     final List<dynamic> decoded = jsonDecode(jsonString);
     return decoded.map((json) => ListingModel.fromJson(json)).toList();
@@ -86,10 +87,10 @@ class MockListingLocalDatasource implements ListingLocalDatasource {
       longitude: 38.7469,
       agentName: 'Sara Tesfaye',
       agentPhone: '+251911234567',
-      agentAvatarUrl:
-          'https://i.pravatar.cc/150?img=47',
+      agentAvatarUrl: 'https://i.pravatar.cc/150?img=47',
       isFeatured: true,
-      listedAt: DateTime.now().subtract(const Duration(days: 2)).toIso8601String(),
+      listedAt:
+          DateTime.now().subtract(const Duration(days: 2)).toIso8601String(),
     ),
     ListingModel(
       id: '2',
@@ -114,7 +115,8 @@ class MockListingLocalDatasource implements ListingLocalDatasource {
       agentPhone: '+251922345678',
       agentAvatarUrl: 'https://i.pravatar.cc/150?img=33',
       isFeatured: true,
-      listedAt: DateTime.now().subtract(const Duration(days: 5)).toIso8601String(),
+      listedAt:
+          DateTime.now().subtract(const Duration(days: 5)).toIso8601String(),
     ),
     ListingModel(
       id: '3',
@@ -138,7 +140,8 @@ class MockListingLocalDatasource implements ListingLocalDatasource {
       agentPhone: '+251933456789',
       agentAvatarUrl: 'https://i.pravatar.cc/150?img=5',
       isFeatured: false,
-      listedAt: DateTime.now().subtract(const Duration(days: 1)).toIso8601String(),
+      listedAt:
+          DateTime.now().subtract(const Duration(days: 1)).toIso8601String(),
     ),
     ListingModel(
       id: '4',
@@ -163,7 +166,8 @@ class MockListingLocalDatasource implements ListingLocalDatasource {
       agentPhone: '+251944567890',
       agentAvatarUrl: 'https://i.pravatar.cc/150?img=12',
       isFeatured: true,
-      listedAt: DateTime.now().subtract(const Duration(days: 3)).toIso8601String(),
+      listedAt:
+          DateTime.now().subtract(const Duration(days: 3)).toIso8601String(),
     ),
     ListingModel(
       id: '5',
@@ -187,7 +191,8 @@ class MockListingLocalDatasource implements ListingLocalDatasource {
       agentPhone: '+251955678901',
       agentAvatarUrl: 'https://i.pravatar.cc/150?img=25',
       isFeatured: false,
-      listedAt: DateTime.now().subtract(const Duration(days: 7)).toIso8601String(),
+      listedAt:
+          DateTime.now().subtract(const Duration(days: 7)).toIso8601String(),
     ),
     ListingModel(
       id: '6',
@@ -212,7 +217,8 @@ class MockListingLocalDatasource implements ListingLocalDatasource {
       agentPhone: '+251966789012',
       agentAvatarUrl: 'https://i.pravatar.cc/150?img=18',
       isFeatured: false,
-      listedAt: DateTime.now().subtract(const Duration(hours: 18)).toIso8601String(),
+      listedAt:
+          DateTime.now().subtract(const Duration(hours: 18)).toIso8601String(),
     ),
   ];
 }
