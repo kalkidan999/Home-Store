@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
+import 'package:home_listing_app/features/listings/data/datasources/listing_api_client.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/constants/app_constants.dart';
@@ -32,6 +33,10 @@ Future<void> setupDI() async {
   sl.registerLazySingleton<ListingLocalDatasource>(
     // Swap MockListingLocalDatasource → ListingLocalDatasourceImpl for real storage
     () => MockListingLocalDatasource(),
+  );
+
+  sl.registerLazySingleton<ListingApiClient>(
+    () => ListingApiClient(sl(), baseUrl: AppConstants.baseUrl),
   );
 
   sl.registerLazySingleton<ListingRemoteDatasource>(
