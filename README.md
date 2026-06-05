@@ -109,15 +109,15 @@ Tests cover:
 
 ## Features
 
-- ✅ Browse all listings (rent + sale)
-- ✅ Filter by type (rent/sale), property type, bedroom count
-- ✅ Pull-to-refresh
-- ✅ Infinite scroll / pagination
-- ✅ Favorite toggle (persisted locally)
-- ✅ Full detail screen with image gallery
-- ✅ Agent contact card
-- ✅ Clean Architecture with strict layer separation
-- ✅ BLoC for all state management
-- ✅ Offline-ready (cached listings fallback)
+- Browse all listings (rent + sale)
+- Filter by type (rent/sale), property type, bedroom count
+- Pull-to-refresh
+- Infinite scroll / pagination
+- Favorite toggle (persisted locally)
+- Full detail screen with image gallery
+- Agent contact card
+- Clean Architecture with strict layer separation
+- BLoC for all state management
+- Offline-ready (cached listings fallback)
 
-# Home-Store
+# Havenly
