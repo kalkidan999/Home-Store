@@ -103,7 +103,12 @@ class _ListingsViewState extends State<_ListingsView> {
                       },
                       child: ListView.builder(
                         controller: _scrollController,
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        padding: EdgeInsets.fromLTRB(
+                          16,
+                          0,
+                          16,
+                          MediaQuery.of(context).padding.bottom + 16,
+                        ),
                         itemCount: state.listings.length +
                             (state.isLoadingMore ? 1 : 0),
                         itemBuilder: (context, index) {

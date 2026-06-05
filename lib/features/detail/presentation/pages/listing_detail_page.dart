@@ -240,7 +240,7 @@ class _DetailContentState extends State<_DetailContent> {
                   const SizedBox(height: 12),
                   _AgentCard(listing: listing),
 
-                  const SizedBox(height: 100),
+                  SizedBox(height: MediaQuery.of(context).padding.bottom + 100),
                 ],
               ),
             ),
@@ -251,7 +251,12 @@ class _DetailContentState extends State<_DetailContent> {
       // CTA
       bottomNavigationBar: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
+          padding: EdgeInsets.fromLTRB(
+            20,
+            12,
+            20,
+            MediaQuery.of(context).padding.bottom + 16,
+          ),
           child: Row(
             children: [
               // Favorite
