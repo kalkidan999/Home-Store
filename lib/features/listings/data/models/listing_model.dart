@@ -1,4 +1,3 @@
-// lib/features/listings/data/models/listing_model.dart
 import 'package:json_annotation/json_annotation.dart';
 import '../../domain/entities/listing.dart';
 
@@ -80,7 +79,8 @@ class ListingModel {
         address: address,
         city: city,
         price: price,
-        listingType: listingType == 'rent' ? ListingType.rent : ListingType.sale,
+        listingType:
+            listingType == 'rent' ? ListingType.rent : ListingType.sale,
         propertyType: _parsePropertyType(propertyType),
         bedrooms: bedrooms,
         bathrooms: bathrooms,
@@ -117,8 +117,7 @@ class ListingModel {
         address: listing.address,
         city: listing.city,
         price: listing.price,
-        listingType:
-            listing.listingType == ListingType.rent ? 'rent' : 'sale',
+        listingType: listing.listingType == ListingType.rent ? 'rent' : 'sale',
         propertyType: listing.propertyType.name,
         bedrooms: listing.bedrooms,
         bathrooms: listing.bathrooms,

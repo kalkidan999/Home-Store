@@ -1,4 +1,3 @@
-// lib/features/listings/domain/entities/listing_filter.dart
 import 'package:equatable/equatable.dart';
 import 'listing.dart';
 

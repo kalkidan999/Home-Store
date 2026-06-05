@@ -1,7 +1,5 @@
-// lib/features/listings/data/datasources/listing_remote_datasource.dart
-import 'dart:convert';
 import 'package:dio/dio.dart';
-import '../../../../core/constants/app_constants.dart';
+import 'package:home_listing_app/features/listings/data/datasources/listing_api_client.dart';
 import '../../../../core/error/exceptions.dart';
 import '../../domain/entities/listing_filter.dart';
 import '../models/listing_model.dart';
@@ -13,89 +11,56 @@ abstract class ListingRemoteDatasource {
 }
 
 class ListingRemoteDatasourceImpl implements ListingRemoteDatasource {
-  final Dio dio;
+  final ListingApiClient apiClient;
 
-  ListingRemoteDatasourceImpl({required this.dio});
+  ListingRemoteDatasourceImpl({required this.apiClient});
 
   @override
   Future<List<ListingModel>> getListings(ListingFilter filter) async {
     try {
-      final queryParams = <String, dynamic>{
-        'page': filter.page,
-        'page_size': filter.pageSize,
-        if (filter.listingType != null)
-          'listing_type': filter.listingType!.name,
-        if (filter.propertyType != null)
-          'property_type': filter.propertyType!.name,
-        if (filter.minPrice != null) 'min_price': filter.minPrice,
-        if (filter.maxPrice != null) 'max_price': filter.maxPrice,
-        if (filter.minBedrooms != null) 'min_bedrooms': filter.minBedrooms,
-        if (filter.city != null) 'city': filter.city,
-      };
-
-      final response = await dio.get(
-        '${AppConstants.baseUrl}/listings',
-        queryParameters: queryParams,
+      final response = await apiClient.getListings(
+        page: filter.page,
+        pageSize: filter.pageSize,
+        listingType: filter.listingType?.name,
+        propertyType: filter.propertyType?.name,
+        minPrice: filter.minPrice,
+        maxPrice: filter.maxPrice,
+        minBedrooms: filter.minBedrooms,
+        city: filter.city,
       );
-
-      if (response.statusCode == 200) {
-        final data = response.data['data'] as List;
-        return data.map((json) => ListingModel.fromJson(json)).toList();
-      }
-
-      throw ServerException(
-        message: 'Failed to fetch listings',
-        statusCode: response.statusCode,
-      );
+      return response.data;
     } on DioException catch (e) {
-      if (e.type == DioExceptionType.connectionError) {
-        throw const NetworkException();
-      }
-      throw ServerException(
-        message: e.message ?? 'Server error',
-        statusCode: e.response?.statusCode,
-      );
+      _handleDioException(e);
     }
   }
 
   @override
   Future<ListingModel> getListingById(String id) async {
     try {
-      final response = await dio.get('${AppConstants.baseUrl}/listings/$id');
-
-      if (response.statusCode == 200) {
-        return ListingModel.fromJson(response.data['data']);
-      }
-
-      throw ServerException(
-        message: 'Listing not found',
-        statusCode: response.statusCode,
-      );
+      final response = await apiClient.getListingById(id);
+      return response.data;
     } on DioException catch (e) {
-      if (e.type == DioExceptionType.connectionError) {
-        throw const NetworkException();
-      }
-      throw ServerException(message: e.message ?? 'Server error');
+      _handleDioException(e);
     }
   }
 
   @override
   Future<List<ListingModel>> getFeaturedListings() async {
     try {
-      final response =
-          await dio.get('${AppConstants.baseUrl}/listings/featured');
-
-      if (response.statusCode == 200) {
-        final data = response.data['data'] as List;
-        return data.map((json) => ListingModel.fromJson(json)).toList();
-      }
-
-      throw ServerException(statusCode: response.statusCode);
+      final response = await apiClient.getFeaturedListings();
+      return response.data;
     } on DioException catch (e) {
-      if (e.type == DioExceptionType.connectionError) {
-        throw const NetworkException();
-      }
-      throw ServerException(message: e.message ?? 'Server error');
+      _handleDioException(e);
     }
+  }
+
+  Never _handleDioException(DioException e) {
+    if (e.type == DioExceptionType.connectionError) {
+      throw const NetworkException();
+    }
+    throw ServerException(
+      message: e.message ?? 'Server error',
+      statusCode: e.response?.statusCode,
+    );
   }
 }

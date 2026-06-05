@@ -1,4 +1,4 @@
-# HomeList — Flutter App
+# Havenly — Flutter App
 
 A Flutter mobile application for browsing, filtering, and saving residential property listings for **rent** or **sale**.
 
@@ -44,26 +44,26 @@ lib/
 
 ### Layer responsibilities
 
-| Layer | Responsibility |
-|---|---|
-| **Domain** | Business logic, entities, abstract repositories, use cases |
-| **Data** | API calls, local cache, model ↔ entity mapping |
-| **Presentation** | BLoC + UI widgets |
+| Layer            | Responsibility                                             |
+| ---------------- | ---------------------------------------------------------- |
+| **Domain**       | Business logic, entities, abstract repositories, use cases |
+| **Data**         | API calls, local cache, model ↔ entity mapping             |
+| **Presentation** | BLoC + UI widgets                                          |
 
 ---
 
 ## Tech stack
 
-| Package | Use |
-|---|---|
-| `flutter_bloc` | State management |
-| `equatable` | Value equality for states/events/entities |
-| `get_it` | Dependency injection |
-| `dartz` | Functional error handling (`Either`) |
-| `dio` | HTTP client |
-| `shared_preferences` | Local favorite persistence |
-| `cached_network_image` | Async image loading with cache |
-| `json_annotation` + `json_serializable` | JSON model generation |
+| Package                                 | Use                                       |
+| --------------------------------------- | ----------------------------------------- |
+| `flutter_bloc`                          | State management                          |
+| `equatable`                             | Value equality for states/events/entities |
+| `get_it`                                | Dependency injection                      |
+| `dartz`                                 | Functional error handling (`Either`)      |
+| `dio`                                   | HTTP client                               |
+| `shared_preferences`                    | Local favorite persistence                |
+| `cached_network_image`                  | Async image loading with cache            |
+| `json_annotation` + `json_serializable` | JSON model generation                     |
 
 ---
 
@@ -101,6 +101,7 @@ flutter test
 ```
 
 Tests cover:
+
 - `ListingsBloc` — state transitions for Load, Error, Toggle Favorite
 - `ListingRepositoryImpl` — filtering, cache fallback, error mapping
 
@@ -118,4 +119,5 @@ Tests cover:
 - ✅ Clean Architecture with strict layer separation
 - ✅ BLoC for all state management
 - ✅ Offline-ready (cached listings fallback)
+
 # Home-Store

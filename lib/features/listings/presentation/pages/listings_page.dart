@@ -155,7 +155,7 @@ class _ListingsViewState extends State<_ListingsView> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'HomeList',
+                    'Havenly',
                     style: Theme.of(context).textTheme.displayLarge?.copyWith(
                           fontSize: 28,
                           color: AppColors.primary,
@@ -246,7 +246,8 @@ class _ListingsViewState extends State<_ListingsView> {
       ),
       builder: (_) => _FilterSheet(
         activeFilter: context.read<ListingsBloc>().state is ListingsLoaded
-            ? (context.read<ListingsBloc>().state as ListingsLoaded).activeFilter
+            ? (context.read<ListingsBloc>().state as ListingsLoaded)
+                .activeFilter
             : const ListingFilter(),
         onApply: (filter) {
           context.read<ListingsBloc>().add(FilterChanged(filter));
@@ -287,8 +288,7 @@ class _FilterSheetState extends State<_FilterSheet> {
         children: [
           Text('Filters', style: Theme.of(context).textTheme.headlineMedium),
           const SizedBox(height: 24),
-          Text('Min Bedrooms',
-              style: Theme.of(context).textTheme.titleMedium),
+          Text('Min Bedrooms', style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 8),
           Row(
             children: [1, 2, 3, 4].map((n) {

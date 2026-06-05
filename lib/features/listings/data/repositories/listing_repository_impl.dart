@@ -1,4 +1,3 @@
-// lib/features/listings/data/repositories/listing_repository_impl.dart
 import 'package:dartz/dartz.dart';
 import '../../../../core/error/exceptions.dart';
 import '../../../../core/error/failures.dart';
@@ -48,9 +47,8 @@ class ListingRepositoryImpl implements ListingRepository {
           models = models.where((m) => m.price <= filter.maxPrice!).toList();
         }
         if (filter.minBedrooms != null) {
-          models = models
-              .where((m) => m.bedrooms >= filter.minBedrooms!)
-              .toList();
+          models =
+              models.where((m) => m.bedrooms >= filter.minBedrooms!).toList();
         }
 
         return Right(models
